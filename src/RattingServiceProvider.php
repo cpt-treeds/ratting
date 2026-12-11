@@ -1,10 +1,24 @@
 <?php
-namespace CptTreeds\\SeATRatting;
-use Illuminate\\Support\\ServiceProvider;
-class RattingServiceProvider extends ServiceProvider {
-    public function boot(): void {
-        $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
-        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'seat-ratting');
-        $this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
+
+namespace CptTreeds\SeATRatting;
+
+use Illuminate\Routing\Router;
+use Seat\Services\AbstractSeatPlugin;
+
+class RattingServiceProvider extends AbstractSeatPlugin
+{
+    public function register(): void
+    {
+        $this->mergeConfigFrom(__DIR__ . '/Config/package.sidebar.php', 'package.sidebar');
+    }
+
+    public function boot(Router $router): void
+    {
+        $this->loadMigrationsFrom(__DIR__ . '/database/migrations');
+        $this->loadViewsFrom(__DIR__ . '/resources/views', 'seat-ratting');
+
+        if (! $this->app->routesAreCached()) {
+            require __DIR__ . '/Http/routes.php';
+        }
     }
 }
