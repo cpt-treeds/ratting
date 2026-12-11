@@ -53,10 +53,10 @@ For testing directly from a cloned working tree, use SeAT's development package 
    ```json
    {
      "autoload": {
-       "CptTreeds\\\\SeATRatting\\\\": "packages/cpt-treeds/ratting/src/"
+       "CptTreeds\\SeATRatting\\": "packages/cpt-treeds/ratting/src/"
      },
      "providers": [
-       "CptTreeds\\\\SeATRatting\\\\RattingServiceProvider"
+       "CptTreeds\\SeATRatting\\RattingServiceProvider"
      ]
    }
    ```
