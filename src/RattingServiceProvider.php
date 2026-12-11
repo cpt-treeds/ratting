@@ -9,16 +9,16 @@ class RattingServiceProvider extends AbstractSeatPlugin
 {
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/Config/package.sidebar.php', 'package.sidebar');
+        $this->mergeConfigFrom(__DIR__ . '/../Config/package.sidebar.php', 'package.sidebar');
     }
 
     public function boot(Router $router): void
     {
-        $this->loadMigrationsFrom(__DIR__ . '/database/migrations');
-        $this->loadViewsFrom(__DIR__ . '/resources/views', 'seat-ratting');
+        $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
+        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'seat-ratting');
 
         if (! $this->app->routesAreCached()) {
-            require __DIR__ . '/Http/routes.php';
+            require __DIR__ . '/../routes/web.php';
         }
     }
 }
