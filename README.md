@@ -1,25 +1,27 @@
 # SeAT Ratting Tracker
 
-A SeAT 5 extension for tracking ratting bounty income and NPC ship kills per character.
+A SeAT 5 plugin for ratting statistics. The dashboard is account-scoped: it includes **only characters linked to the currently logged-in SeAT user**. It does not aggregate corporation or alliance characters.
 
-## Dashboard metrics
-- ISK earned today
-- ISK earned this month
-- Lifetime bounty ISK
+## Dashboard
+- Today's, this month's and lifetime bounty income in ISK
 - Battleships, Dreadnoughts and Titans recorded today, this month and lifetime
-- Daily income and kill history suitable for charting
-- Per-character totals and an all-character aggregate
+- Income totals for each character linked to the SeAT account
+- Combined totals across those linked characters
 
-## Data sources and accuracy
+## SeAT 5 compatibility
+- PHP 8.2 and Laravel 10
+- SeAT plugin service provider: `Seat\Services\AbstractSeatPlugin`
+- Package type: `seat-plugin`
+- SeAT sidebar integration and namespaced route
+- Package-prefixed database table; no changes to SeAT core tables
 
-**Bounty income:** sourced from EVE ESI character wallet journal entries of type `bounty_prizes`. The ESI wallet journal is paginated and access requires the relevant character authorization. The sync worker must persist each journal reference once and use the journal's `date` as the event time.
+## Data source limitations
+Bounty income is intended to be synchronized from ESI character wallet journal entries of type `bounty_prizes`. The ESI wallet journal is paginated and requires the appropriate character authorization. The sync job is not implemented yet.
 
-**NPC ship kills:** ESI does not provide a complete per-character feed of every NPC rat kill. The counters therefore require a trusted local EVE log collector or another verified source that emits classified NPC kill events. This project must not infer NPC kill counts from bounty transactions.
+ESI does not expose a complete feed of individual NPC rat kills. Ship-class kill counts therefore require a trusted local EVE log collector or another verified source. Do not infer battleship, dreadnought or titan kills from bounty transactions.
 
-## Event model
-
-All records are stored as immutable events with a unique source ID and UTC occurrence time. Daily and monthly figures are aggregated from the event timestamp in the configured application timezone. This keeps historical totals correct and prevents duplicate imports.
+## Docker installation
+See [docs/DOCKER.md](docs/DOCKER.md). Normal Docker plugin installation requires the package to be published on Packagist. For local development, use the SeAT Docker `packages/override.json` mechanism.
 
 ## Status
-
-Initial project scaffold. The SeAT-specific ESI token/job integration and a production-grade authenticated log collector are still required before describing this as fully automatic. See [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md).
+This is a SeAT 5-oriented scaffold, **not yet a fully working automatic tracker**. ESI wallet synchronization, verified NPC log ingestion, tests and a live SeAT 5 Docker smoke test remain outstanding.
