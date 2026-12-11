@@ -1,0 +1,22 @@
+<?php
+use Illuminate\\Database\\Migrations\\Migration;
+use Illuminate\\Database\\Schema\\Blueprint;
+use Illuminate\\Support\\Facades\\Schema;
+return new class extends Migration {
+    public function up(): void {
+        Schema::create('ratting_events', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->unsignedBigInteger('character_id')->index();
+            $table->string('source', 32);
+            $table->string('source_event_id', 191);
+            $table->string('event_type', 24)->index();
+            $table->string('ship_class', 24)->nullable()->index();
+            $table->unsignedBigInteger('amount_isk')->default(0);
+            $table->timestamp('occurred_at')->index();
+            $table->timestamps();
+            $table->unique(['source', 'source_event_id'], 'ratting_source_event_unique');
+            $table->index(['character_id', 'occurred_at'], 'ratting_character_date_idx');
+        });
+    }
+    public function down(): void { Schema::dropIfExists('ratting_events'); }
+};
