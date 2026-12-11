@@ -1,0 +1,9 @@
+{
+  "name": "cpt-treeds/seat-ratting-tracker",
+  "description": "SeAT 5 ratting bounty and NPC kill statistics",
+  "type": "library",
+  "license": "MIT",
+  "require": {"php": "^8.2", "illuminate/support": "^10.0|^11.0"},
+  "autoload": {"psr-4": {"CptTreeds\\SeATRatting\\": "src/"}},
+  "extra": {"laravel": {"providers": ["CptTreeds\\SeATRatting\\RattingServiceProvider"]}}
+}
