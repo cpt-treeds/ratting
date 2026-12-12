@@ -1,4 +1,7 @@
 <?php
+/**
+ * @version 0.1.0
+ */
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
