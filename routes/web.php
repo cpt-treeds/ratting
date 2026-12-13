@@ -5,6 +5,7 @@
 
 use Illuminate\Support\Facades\Route;
 use CptTreeds\SeATRatting\Http\Controllers\RattingDashboardController;
+use CptTreeds\SeATRatting\Http\Controllers\CombatLogUploadController;
 
 Route::group([
     'middleware' => ['web', 'auth'],
