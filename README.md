@@ -22,6 +22,10 @@ SeAT's wallet-journal job requires `esi-wallet.read_character_wallet.v1`. Each c
 
 This plugin does not make direct ESI requests. SeAT's ESI integration retrieves the wallet journal into its `character_wallet_journals` table; this plugin imports the `bounty_prizes` rows into its own table.
 
+## Windows combat-log uploader
+
+See [docs/COMBAT-LOG-UPLOADER.md](docs/COMBAT-LOG-UPLOADER.md) for per-character token generation and the Windows 11 PowerShell uploader. The first ingestion release stores deduplicated outgoing combat observations. It deliberately does not infer kills from damage messages or Wrecks results.
+
 ## Data limitations
 
 Wallet journal bounty entries provide ISK income, not a complete list of NPC kills. ESI wallet journal data cannot identify battleship, dreadnought or titan kill counts. Those statistics remain unavailable until a separate, verified kill-event source is connected; bounty income is never used to guess ship kills.
