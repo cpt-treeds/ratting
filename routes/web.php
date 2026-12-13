@@ -1,6 +1,6 @@
 <?php
 /**
- * @version 0.1.0
+ * @version 0.2.0
  */
 
 use Illuminate\Support\Facades\Route;
@@ -12,4 +12,7 @@ Route::group([
     'as' => 'seat-ratting::',
 ], function () {
     Route::get('/', [RattingDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/statistics', [RattingDashboardController::class, 'statistics'])->name('statistics');
+    Route::get('/characters', [RattingDashboardController::class, 'characters'])->name('characters');
+    Route::get('/history', [RattingDashboardController::class, 'history'])->name('history');
 });
