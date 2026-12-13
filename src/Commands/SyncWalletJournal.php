@@ -43,25 +43,20 @@ class SyncWalletJournal extends Command
         }
 
         $imported = 0;
-        $query->chunkById(500, function ($entries) use (&$imported) {
+        $query->chunk(500, function ($entries) use (&$imported) {
             foreach ($entries as $entry) {
                 try {
-                    DB::table('cpt_treeds_ratting_events')->updateOrInsert(
-                        [
-                            'source' => 'seat_wallet_journal',
-                            'source_event_id' => $entry->character_id . ':' . $entry->id,
-                        ],
-                        [
-                            'character_id' => $entry->character_id,
-                            'event_type' => 'bounty',
-                            'ship_class' => null,
-                            'amount_isk' => (int) round((float) $entry->amount),
-                            'occurred_at' => $entry->date,
-                            'updated_at' => now(),
-                            'created_at' => now(),
-                        ]
-                    );
-                    $imported++;
+                    $imported += DB::table('cpt_treeds_ratting_events')->insertOrIgnore([
+                        'character_id' => $entry->character_id,
+                        'source' => 'seat_wallet_journal',
+                        'source_event_id' => $entry->character_id . ':' . $entry->id,
+                        'event_type' => 'bounty',
+                        'ship_class' => null,
+                        'amount_isk' => (int) round((float) $entry->amount),
+                        'occurred_at' => $entry->date,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
                 } catch (Throwable $exception) {
                     report($exception);
                     $this->warn(sprintf(
@@ -72,9 +67,9 @@ class SyncWalletJournal extends Command
                     ));
                 }
             }
-        }, 'id', 'id');
+        });
 
-        $this->info(sprintf('Ratting Tracker imported/updated %d bounty-prize wallet entries.', $imported));
+        $this->info(sprintf('Ratting Tracker imported %d new bounty-prize wallet entries.', $imported));
 
         return self::SUCCESS;
     }
