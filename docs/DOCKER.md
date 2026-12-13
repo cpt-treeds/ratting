@@ -30,6 +30,16 @@ docker compose exec front php artisan ratting:sync-wallet-journal --character=CH
 
 The plugin registers the import command with Laravel's scheduler every five minutes. Ensure the SeAT scheduler container is running normally so schedule:run is executed.
 
+## Windows combat-log uploader
+
+See [COMBAT-LOG-UPLOADER.md](COMBAT-LOG-UPLOADER.md). Generate a per-character token with:
+
+```bash
+docker compose exec front php artisan ratting:generate-combat-log-token CHARACTER_ID
+```
+
+Run the Windows PowerShell uploader with the token and your SeAT HTTPS URL.
+
 ## ESI authorization
 
 Each character must have a valid SeAT token containing esi-wallet.read_character_wallet.v1. SeAT's ESI job handles token refresh, scope validation, pagination and ESI rate limits. Characters without the scope will not have wallet-journal entries available for import; reauthorize those characters in SeAT with the wallet scope.
