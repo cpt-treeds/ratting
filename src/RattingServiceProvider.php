@@ -6,6 +6,7 @@
 namespace CptTreeds\SeATRatting;
 
 use CptTreeds\SeATRatting\Commands\SyncWalletJournal;
+use CptTreeds\SeATRatting\Commands\GenerateCombatLogToken;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Routing\Router;
 use Seat\Services\AbstractSeatPlugin;
