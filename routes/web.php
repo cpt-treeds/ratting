@@ -3,8 +3,8 @@
  * @version 0.2.0
  */
 
-use Illuminate\\Support\\Facades\\Route;
-use CptTreeds\\SeATRatting\\Http\\Controllers\\RattingDashboardController;
+use Illuminate\Support\Facades\Route;
+use CptTreeds\SeATRatting\Http\Controllers\RattingDashboardController;
 
 Route::group([
     'middleware' => ['web', 'auth'],
