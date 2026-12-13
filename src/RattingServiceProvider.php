@@ -3,12 +3,12 @@
  * @version 0.3.0
  */
 
-namespace CptTreeds\\SeATRatting;
+namespace CptTreeds\SeATRatting;
 
-use CptTreeds\\SeATRatting\\Commands\\SyncWalletJournal;
-use Illuminate\\Console\\Scheduling\\Schedule;
-use Illuminate\\Routing\\Router;
-use Seat\\Services\\AbstractSeatPlugin;
+use CptTreeds\SeATRatting\Commands\SyncWalletJournal;
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Routing\Router;
+use Seat\Services\AbstractSeatPlugin;
 
 class RattingServiceProvider extends AbstractSeatPlugin
 {
