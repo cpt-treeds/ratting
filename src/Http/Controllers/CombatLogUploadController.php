@@ -36,7 +36,8 @@ class CombatLogUploadController extends Controller
             return response()->json(['message' => 'Log file is empty or exceeds the 20 MB limit.'], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        if (! preg_match('/^\xEF?\xBB?\xBF?\s*-{5,}\s*\R\s*Gamelog\b/i', substr($contents, 0, 512))) {
+        $header = ltrim(substr($contents, 0, 512), "\xEF\xBB\xBF");
+        if (! preg_match('/^\s*-{5,}\s*\R\s*Gamelog\b/i', $header)) {
             return response()->json(['message' => 'This does not look like an EVE Gamelog text file.'], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
@@ -60,6 +61,10 @@ class CombatLogUploadController extends Controller
             try {
                 $occurredAt = \Carbon\CarbonImmutable::createFromFormat('Y.m.d H:i:s', $match[1], 'UTC');
             } catch (\Throwable $exception) {
+                continue;
+            }
+
+            if (! $occurredAt) {
                 continue;
             }
 
