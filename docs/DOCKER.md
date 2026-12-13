@@ -8,9 +8,9 @@ Follow the installation method you already use for the plugin. For local develop
 
 After the plugin is installed, rebuild/restart the SeAT stack and run the migration:
 
-\`\`\`bash
+```bash
 docker compose exec front php artisan migrate --force
-\`\`\`
+```
 
 ## Wallet bounty synchronization
 
@@ -18,15 +18,15 @@ The plugin reuses SeAT's own ESI wallet-journal integration. SeAT retrieves char
 
 Run a one-time import manually:
 
-\`\`\`bash
+```bash
 docker compose exec front php artisan ratting:sync-wallet-journal
-\`\`\`
+```
 
 To import only one character:
 
-\`\`\`bash
+```bash
 docker compose exec front php artisan ratting:sync-wallet-journal --character=CHARACTER_ID
-\`\`\`
+```
 
 The plugin registers the import command with Laravel's scheduler every five minutes. Ensure the SeAT scheduler container is running normally so schedule:run is executed.
 
