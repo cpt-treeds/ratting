@@ -14,7 +14,9 @@ docker compose exec front php artisan migrate --force
 
 ## Wallet bounty synchronization
 
-The plugin reuses SeAT's own ESI wallet-journal integration. SeAT retrieves character wallet journal data into the character_wallet_journals database table. The Ratting Tracker command imports positive rows where ref_type = bounty_prizes.
+The plugin reuses SeAT's own ESI wallet-journal integration. SeAT retrieves character wallet journal data into the `character_wallet_journals` database table. The Ratting Tracker command imports positive rows where `ref_type = bounty_prizes`.
+
+The plugin does not trigger or force ESI requests. SeAT's existing character ESI jobs remain responsible for fetching wallet journal data, including pagination, token refresh and rate-limit handling.
 
 Run a one-time import manually:
 
@@ -28,11 +30,11 @@ To import only one character:
 docker compose exec front php artisan ratting:sync-wallet-journal --character=CHARACTER_ID
 ```
 
-The plugin registers the import command with Laravel's scheduler every five minutes. Ensure the SeAT scheduler container is running normally so schedule:run is executed.
+The plugin registers the local database import command with Laravel's scheduler every five minutes, with overlapping runs prevented. This means newly fetched bounty journal rows are imported within the next scheduler interval; it does not mean ESI is polled every five minutes. Ensure the SeAT scheduler container is running normally so Laravel's scheduler executes.
 
 ## ESI authorization
 
-Each character must have a valid SeAT token containing esi-wallet.read_character_wallet.v1. SeAT's ESI job handles token refresh, scope validation, pagination and ESI rate limits. Characters without the scope will not have wallet-journal entries available for import; reauthorize those characters in SeAT with the wallet scope.
+Each character must have a valid SeAT token containing `esi-wallet.read_character_wallet.v1`. SeAT's ESI job handles token refresh, scope validation, pagination and ESI rate limits. Characters without the scope will not have wallet-journal entries available for import; reauthorize those characters in SeAT with the wallet scope.
 
 ## Data limitations
 
