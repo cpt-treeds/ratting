@@ -1,18 +1,25 @@
 # Implementation notes
 
-## Daily and monthly accounting
-Events are stored with UTC occurrence timestamps. Today and month totals use the configured application timezone boundaries. The daily history currently groups by UTC date; production work should align this grouping with the configured timezone.
+## Wallet bounty synchronization
 
-## ESI bounty synchronization
-Implement a scheduled SeAT job that obtains an authorized character token with wallet-journal scope, reads all ESI character wallet journal pages, filters entries with ref_type bounty_prizes, and inserts one event per journal ref_id. Store source=esi_wallet_journal, source_event_id=ref_id, amount_isk, character_id and the ESI date. The unique source/event constraint makes polling idempotent. Persist pagination state and handle ESI rate limits and revoked tokens.
+SeAT already owns the character ESI wallet-journal integration. Its `Seat\\Eveapi\\Jobs\\Wallet\\Character\\Journal` job uses the `esi-wallet.read_character_wallet.v1` scope, handles ESI pagination and writes entries to `character_wallet_journals`.
+
+The plugin command `ratting:sync-wallet-journal` reads that local SeAT table and imports positive entries whose `ref_type` is `bounty_prizes`. The plugin does not duplicate ESI requests or token handling.
+
+Each event is keyed by source `seat_wallet_journal` and source event ID `character_id:journal_id`, so repeated runs update the same event rather than creating duplicates. The command can be run manually or is scheduled every five minutes through Laravel's scheduler.
+
+## Account privacy
+
+Dashboard queries must remain restricted to `auth()->user()->characters`. Do not aggregate corporation or alliance characters into a user's view.
 
 ## NPC kill ingestion
-ESI does not expose a complete feed of individual NPC rat kills. Connect a trusted local collector that emits a stable event ID, character ID, ship class (battleship, dreadnought, titan) and UTC timestamp. Authenticate the collector with a signed credential, rate-limit it, enforce character ownership and reject replayed event IDs.
 
-## SeAT integration checklist
-- Register the package through Composer/Laravel package discovery.
-- Confirm the installed SeAT 5 navigation registration API and add a Ratting menu item.
-- Apply SeAT per-character visibility policy to dashboard queries.
-- Add queued ESI wallet journal synchronization and a scheduled command.
-- Add a signed collector endpoint and automated tests.
-- Test timezone boundaries, duplicate journal refs, pagination and multi-character access.
+ESI wallet journal entries do not identify individual NPC ships destroyed. Do not infer battleship, dreadnought or titan kill counts from bounty transactions. A separate verified collector is required before those dashboard metrics can be populated.
+
+## Operational checks
+
+- Run `php artisan migrate --force` after installing the plugin.
+- Run `php artisan ratting:sync-wallet-journal` once to import existing SeAT bounty journal entries.
+- Ensure the SeAT scheduler container runs Laravel's scheduler.
+- Verify each character has a SeAT token with `esi-wallet.read_character_wallet.v1`.
+- Check duplicate imports, timezone boundaries and per-user character visibility.
