@@ -3,18 +3,18 @@
  * @version 0.3.0
  */
 
-namespace CptTreeds\\SeATRatting\\Commands;
+namespace CptTreeds\SeATRatting\Commands;
 
-use Illuminate\\Console\\Command;
-use Illuminate\\Support\\Facades\\DB;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Throwable;
 
 /**
  * Imports bounty-prize wallet journal entries already synchronized by SeAT.
  *
  * SeAT's own ESI wallet journal job handles ESI pagination, token refresh,
- * scope checks and rate limiting. This command deliberately consumes SeAT's
- * local wallet-journal table instead of issuing duplicate ESI requests.
+ * scope checks and rate limiting. This command consumes SeAT's local
+ * wallet-journal table instead of issuing duplicate ESI requests.
  */
 class SyncWalletJournal extends Command
 {
@@ -36,8 +36,7 @@ class SyncWalletJournal extends Command
         $query = DB::table('character_wallet_journals')
             ->where('ref_type', 'bounty_prizes')
             ->whereNotNull('amount')
-            ->where('amount', '>', 0)
-            ->orderBy('date');
+            ->where('amount', '>', 0);
 
         if ($characterId = $this->option('character')) {
             $query->where('character_id', (int) $characterId);
