@@ -3,11 +3,11 @@
  * @version 0.2.0
  */
 
-namespace CptTreeds\\SeATRatting\\Http\\Controllers;
+namespace CptTreeds\SeATRatting\Http\Controllers;
 
-use Carbon\\CarbonImmutable;
-use Illuminate\\Routing\\Controller;
-use Illuminate\\Support\\Facades\\DB;
+use Carbon\CarbonImmutable;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 
 class RattingDashboardController extends Controller
 {
