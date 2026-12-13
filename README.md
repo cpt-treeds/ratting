@@ -1,6 +1,6 @@
 # SeAT Ratting Tracker
 
-**Current version: 0.3.0** · **Compatibility: SeAT 5 / PHP 8.2**
+**Current version: 0.4.0-dev** · **Compatibility: SeAT 5 / PHP 8.2**
 
 A SeAT 5 plugin for ratting bounty statistics. The dashboard is account-scoped: it includes only characters linked to the currently logged-in SeAT user.
 
