@@ -1,17 +1,10 @@
 # Changelog
 
-All notable changes to this project are documented here.
+## 0.3.0
+- Import SeAT-synchronized character wallet journal entries of type bounty_prizes.
+- Add an idempotent manual Artisan command and five-minute scheduled import.
+- Reuse SeAT ESI token, pagination and scope handling instead of duplicating ESI requests.
+- Clarify that wallet bounty entries cannot provide NPC ship kill counts.
 
-The format follows Keep a Changelog, and this project uses Semantic Versioning.
-
-## [0.1.0] - 2026-12-12
-
-### Added
-- Initial SeAT 5 plugin scaffold and account-scoped ratting dashboard.
-- Central version metadata in VERSION and composer.json.
-- Version annotations in PHP source, route, model, migration and configuration files.
-- Initial version history.
-
-### Notes
-- ESI wallet journal synchronization and verified NPC kill-log ingestion are not implemented yet.
-- This release is an early development scaffold, not a production-ready automatic tracker.
+## 0.2.2
+- Fix package sidebar config path in the service provider.

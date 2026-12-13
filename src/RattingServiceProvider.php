@@ -1,10 +1,12 @@
 <?php
 /**
- * @version 0.2.2
+ * @version 0.3.0
  */
 
 namespace CptTreeds\SeATRatting;
 
+use CptTreeds\SeATRatting\Commands\SyncWalletJournal;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Routing\Router;
 use Seat\Services\AbstractSeatPlugin;
 
@@ -42,6 +44,17 @@ class RattingServiceProvider extends AbstractSeatPlugin
 
         if (! $this->app->routesAreCached()) {
             require __DIR__ . '/../routes/web.php';
+        }
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([SyncWalletJournal::class]);
+
+            $this->app->booted(function () {
+                $this->app->make(Schedule::class)
+                    ->command('ratting:sync-wallet-journal')
+                    ->everyFiveMinutes()
+                    ->withoutOverlapping();
+            });
         }
     }
 }

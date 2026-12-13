@@ -1,33 +1,35 @@
 # SeAT Ratting Tracker
 
-**Current version: 0.1.0** · **Compatibility: SeAT 5 / PHP 8.2**
+**Current version: 0.3.0** · **Compatibility: SeAT 5 / PHP 8.2**
 
-A SeAT 5 plugin for ratting statistics. The dashboard is account-scoped: it includes **only characters linked to the currently logged-in SeAT user**. It does not aggregate corporation or alliance characters.
+A SeAT 5 plugin for ratting bounty statistics. The dashboard is account-scoped: it includes only characters linked to the currently logged-in SeAT user.
 
-## Versioning
+## Features
 
-The plugin follows Semantic Versioning (MAJOR.MINOR.PATCH). The canonical release version is recorded in VERSION and mirrored in composer.json. PHP source files also carry an @version header. Release history is maintained in CHANGELOG.md.
+- Imports character wallet journal entries with ESI ref_type `bounty_prizes`.
+- Uses SeAT's existing ESI wallet-journal synchronization, token handling, pagination and scope checks.
+- Imports are idempotent: the character ID and ESI journal reference ID identify each source event.
+- A scheduled command imports new entries every five minutes.
+- Dashboard totals show today, this month, lifetime and per-character bounty ISK.
+- Manual command: `php artisan ratting:sync-wallet-journal`.
+- Optional single-character import: `php artisan ratting:sync-wallet-journal --character=CHARACTER_ID`.
 
-## Dashboard
-- Today's, this month's and lifetime bounty income in ISK
-- Battleships, Dreadnoughts and Titans recorded today, this month and lifetime
-- Income totals for each character linked to the SeAT account
-- Combined totals across those linked characters
+## ESI authorization
 
-## SeAT 5 compatibility
-- PHP 8.2 and Laravel 10
-- SeAT plugin service provider: Seat\Services\AbstractSeatPlugin
-- Package type: seat-plugin
-- SeAT sidebar integration and namespaced route
-- Package-prefixed database table; no changes to SeAT core tables
+SeAT's wallet-journal job requires `esi-wallet.read_character_wallet.v1`. Each character needs a valid SeAT token with this scope. Characters without the scope cannot contribute wallet entries until their owner reauthorizes them with the required permission.
 
-## Data source limitations
-Bounty income is intended to be synchronized from ESI character wallet journal entries of type bounty_prizes. The ESI wallet journal is paginated and requires the appropriate character authorization. The sync job is not implemented yet.
+This plugin does not make direct ESI requests. SeAT's ESI integration retrieves the wallet journal into its `character_wallet_journals` table; this plugin imports the `bounty_prizes` rows into its own table.
 
-ESI does not expose a complete feed of individual NPC rat kills. Ship-class kill counts therefore require a trusted local EVE log collector or another verified source. Do not infer battleship, dreadnought or titan kills from bounty transactions.
+## Data limitations
 
-## Docker installation
-See docs/DOCKER.md. Normal Docker plugin installation requires the package to be published on Packagist. For local development, use the SeAT Docker packages/override.json mechanism.
+Wallet journal bounty entries provide ISK income, not a complete list of NPC kills. ESI wallet journal data cannot identify battleship, dreadnought or titan kill counts. Those statistics remain unavailable until a separate, verified kill-event source is connected; bounty income is never used to guess ship kills.
 
-## Status
-This is a SeAT 5-oriented scaffold, **not yet a fully working automatic tracker**. ESI wallet synchronization, verified NPC log ingestion, tests and a live SeAT 5 Docker smoke test remain outstanding.
+## Installation
+
+See [docs/DOCKER.md](docs/DOCKER.md). After installation and migrations, verify the command with:
+
+```bash
+php artisan ratting:sync-wallet-journal
+```
+
+The Laravel scheduler must be running in SeAT's scheduler container for automatic five-minute imports.

@@ -1,75 +1,39 @@
 # SeAT 5 Docker installation
 
-This plugin targets SeAT 5 (PHP 8.2 / Laravel 10). It uses the SeAT plugin provider and does not require editing SeAT core files.
+This plugin targets SeAT 5 (PHP 8.2 / Laravel 10).
 
-## Option A: Install as a community plugin
+## Install the plugin
 
-This is the normal installation method once the Composer package has been published to Packagist:
+Follow the installation method you already use for the plugin. For local development in SeAT Docker, keep the package in the Docker wrapper's packages directory and register it through packages/override.json as described by the SeAT Docker documentation.
 
-1. Open `/opt/seat-docker/.env`.
-2. Set the plugin list (keep any plugins you already have):
+After the plugin is installed, rebuild/restart the SeAT stack and run the migration:
 
-   ```dotenv
-   SEAT_PLUGINS=cpt-treeds/seat-ratting-tracker
-   ```
+```bash
+docker compose exec front php artisan migrate --force
+```
 
-3. From `/opt/seat-docker`, rebuild the stack using the compose variant you already use.
+## Wallet bounty synchronization
 
-   Traefik:
+The plugin reuses SeAT's own ESI wallet-journal integration. SeAT retrieves character wallet journal data into the character_wallet_journals database table. The Ratting Tracker command imports positive rows where ref_type = bounty_prizes.
 
-   ```bash
-   docker compose -f docker-compose.yml -f docker-compose.mariadb.yml -f docker-compose.traefik.yml up -d
-   ```
+Run a one-time import manually:
 
-   Existing reverse proxy:
+```bash
+docker compose exec front php artisan ratting:sync-wallet-journal
+```
 
-   ```bash
-   docker compose -f docker-compose.yml -f docker-compose.mariadb.yml -f docker-compose.proxy.yml up -d
-   ```
+To import only one character:
 
-4. Check the `front` container logs, then run migrations:
+```bash
+docker compose exec front php artisan ratting:sync-wallet-journal --character=CHARACTER_ID
+```
 
-   ```bash
-   docker exec front php artisan migrate --force
-   ```
+The plugin registers the import command with Laravel's scheduler every five minutes. Ensure the SeAT scheduler container is running normally so schedule:run is executed.
 
-5. Sign in to SeAT. The Ratting Tracker entry should appear in the sidebar.
+## ESI authorization
 
-**Important:** this GitHub repository has not yet been published to Packagist. The `SEAT_PLUGINS` line will not install it until that publication exists.
+Each character must have a valid SeAT token containing esi-wallet.read_character_wallet.v1. SeAT's ESI job handles token refresh, scope validation, pagination and ESI rate limits. Characters without the scope will not have wallet-journal entries available for import; reauthorize those characters in SeAT with the wallet scope.
 
-## Option B: Local development in SeAT Docker
+## Data limitations
 
-For testing directly from a cloned working tree, use SeAT's development package override:
-
-1. Clone this repository into the Docker wrapper's `packages` directory:
-
-   ```bash
-   mkdir -p packages/cpt-treeds
-   git clone https://github.com/cpt-treeds/ratting.git packages/cpt-treeds/ratting
-   ```
-
-2. Create or update `packages/override.json`:
-
-   ```json
-   {
-     "autoload": {
-       "CptTreeds\\SeATRatting\\": "packages/cpt-treeds/ratting/src/"
-     },
-     "providers": [
-       "CptTreeds\\SeATRatting\\RattingServiceProvider"
-     ]
-   }
-   ```
-
-3. Restart the SeAT Docker stack. The SeAT 5 application container is named `front`:
-
-   ```bash
-   docker compose up -d
-   docker exec front php artisan migrate --force
-   ```
-
-## Current feature status
-
-The dashboard is restricted to `auth()->user()->characters`, so it aggregates only the characters linked to the signed-in SeAT account. It does not show corporation/alliance-wide data.
-
-The database and dashboard scaffold are present. The ESI wallet-journal sync job, NPC log collector, automated tests and successful live Docker smoke test still need to be completed before this should be called production-ready.
+Wallet journal bounty entries provide ISK income but do not identify the NPC ship class destroyed. Battleship, dreadnought and titan kill totals remain unavailable until a separate verified NPC-kill source is integrated.
