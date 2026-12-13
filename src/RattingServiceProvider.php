@@ -1,6 +1,6 @@
 <?php
 /**
- * @version 0.2.1
+ * @version 0.2.2
  */
 
 namespace CptTreeds\SeATRatting;
@@ -32,7 +32,7 @@ class RattingServiceProvider extends AbstractSeatPlugin
 
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/../Config/package.sidebar.php', 'package.sidebar');
+        $this->mergeConfigFrom(__DIR__ . '/Config/package.sidebar.php', 'package.sidebar');
     }
 
     public function boot(Router $router): void
