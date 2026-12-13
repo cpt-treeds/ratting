@@ -26,7 +26,7 @@ Copy `scripts/Upload-EveGamelogs.ps1` from this repository to the Windows PC. Op
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
-.\Upload-EveGamelogs.ps1 -ServerUrl "https://YOUR-SEAT-HOST" -Token "YOUR_CHARACTER_TOKEN"
+.\Upload-EveGamelogs.ps1 -ServerUrl "https://YOUR-SEAT-HOST" -CharacterId "2123610436" -Token "YOUR_CHARACTER_TOKEN"
 ```
 
 The default folder is `%USERPROFILE%\Documents\EVE\logs\Gamelogs`. The script watches only files ending in `_CHARACTERID.txt` and uploads changed files every 30 seconds. Start one script process per character, using that character's ID and token. This prevents logs from different clients being attributed to the wrong character. Do not share tokens between characters.
