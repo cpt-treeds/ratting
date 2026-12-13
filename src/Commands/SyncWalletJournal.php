@@ -43,7 +43,8 @@ class SyncWalletJournal extends Command
         }
 
         $imported = 0;
-        $query->chunk(500, function ($entries) use (&$imported) {
+        // Laravel's chunk() requires deterministic ordering.
+        $query->orderBy('id')->chunk(500, function ($entries) use (&$imported) {
             foreach ($entries as $entry) {
                 try {
                     $imported += DB::table('cpt_treeds_ratting_events')->insertOrIgnore([
