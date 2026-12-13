@@ -11,6 +11,8 @@ A SeAT 5 plugin for ratting bounty statistics. The dashboard is account-scoped: 
 - Imports are idempotent: the character ID and ESI journal reference ID identify each source event.
 - A scheduled command imports new entries every five minutes.
 - Dashboard totals show today, this month, lifetime and per-character bounty ISK.
+- Per-character Windows combat-log upload tokens and an uploader script for Windows 11.
+- Deduplicated outgoing combat observations are stored for later NPC-kill analysis; observations are not counted as kills.
 - Manual command: `php artisan ratting:sync-wallet-journal`.
 - Optional single-character import: `php artisan ratting:sync-wallet-journal --character=CHARACTER_ID`.
 
