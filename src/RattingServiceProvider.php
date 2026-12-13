@@ -1,15 +1,47 @@
 <?php
 /**
- * @version 0.1.0
+ * @version 0.2.0
  */
 
-namespace CptTreeds\SeATRatting;
+namespace CptTreeds\\SeATRatting;
 
-use Illuminate\Routing\Router;
-use Seat\Services\AbstractSeatPlugin;
+use Illuminate\\Routing\\Router;
+use Seat\\Services\\AbstractSeatPlugin;
 
 class RattingServiceProvider extends AbstractSeatPlugin
 {
+    /**
+     * Public name shown in SeAT settings.
+     */
+    public function getName(): string
+    {
+        return 'Ratting Tracker';
+    }
+
+    /**
+     * Source repository URL.
+     */
+    public function getPackageRepositoryUrl(): string
+    {
+        return 'https://github.com/cpt-treeds/ratting';
+    }
+
+    /**
+     * Packagist package name (without vendor).
+     */
+    public function getPackagistPackageName(): string
+    {
+        return 'seat-ratting-tracker';
+    }
+
+    /**
+     * Packagist vendor name.
+     */
+    public function getPackagistVendorName(): string
+    {
+        return 'cpt-treeds';
+    }
+
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../Config/package.sidebar.php', 'package.sidebar');
