@@ -1,11 +1,13 @@
 param(
     [Parameter(Mandatory=$true)][string]$ServerUrl,
     [Parameter(Mandatory=$true)][string]$Token,
+    [Parameter(Mandatory=$true)][string]$CharacterId,
     [string]$LogDirectory = (Join-Path $env:USERPROFILE 'Documents\EVE\logs\Gamelogs'),
     [int]$IntervalSeconds = 30
 )
 
 $ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $endpoint = $ServerUrl.TrimEnd('/') + '/ratting/api/combat-logs'
 $statePath = Join-Path $env:LOCALAPPDATA 'SeAT-Ratting\upload-state.json'
 $stateDir = Split-Path $statePath -Parent
@@ -21,7 +23,7 @@ Write-Host "Press Ctrl+C to stop."
 
 while ($true) {
     if (Test-Path $LogDirectory) {
-        Get-ChildItem -LiteralPath $LogDirectory -Filter '*.txt' -File | ForEach-Object {
+        Get-ChildItem -LiteralPath $LogDirectory -Filter "*_$CharacterId.txt" -File | ForEach-Object {
             $file = $_
             $key = $file.FullName
             $signature = "$($file.Length)|$($file.LastWriteTimeUtc.Ticks)"
