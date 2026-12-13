@@ -18,7 +18,7 @@ Run this inside the SeAT Docker project directory:
 docker compose exec front php artisan ratting:generate-combat-log-token CHARACTER_ID
 ```
 
-Run it once for every character that should upload logs. Copy each token immediately; it is displayed only once. Running the command again for the same character rotates and invalidates its old token. Treat tokens like passwords.
+Run it once for every character that should upload logs. Copy each token immediately; it is displayed only once. The ID in the log filename suffix (for example `..._2123610436.txt`) identifies which token to use. Running the command again for the same character rotates and invalidates its old token. Treat tokens like passwords.
 
 ## 3. Start the Windows 11 uploader
 
@@ -29,7 +29,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\Upload-EveGamelogs.ps1 -ServerUrl "https://YOUR-SEAT-HOST" -Token "YOUR_CHARACTER_TOKEN"
 ```
 
-The default folder is `%USERPROFILE%\Documents\EVE\logs\Gamelogs`. The script watches for changed .txt files and uploads them every 30 seconds. Use one script process per character/token and the corresponding EVE client log folder. Do not share tokens between characters.
+The default folder is `%USERPROFILE%\Documents\EVE\logs\Gamelogs`. The script watches only files ending in `_CHARACTERID.txt` and uploads changed files every 30 seconds. Start one script process per character, using that character's ID and token. This prevents logs from different clients being attributed to the wrong character. Do not share tokens between characters.
 
 ## 4. Verify uploads
 
