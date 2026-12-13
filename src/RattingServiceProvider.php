@@ -1,6 +1,6 @@
 <?php
 /**
- * @version 0.1.0
+ * @version 0.2.1
  */
 
 namespace CptTreeds\SeATRatting;
@@ -10,6 +10,26 @@ use Seat\Services\AbstractSeatPlugin;
 
 class RattingServiceProvider extends AbstractSeatPlugin
 {
+    public function getName(): string
+    {
+        return 'Ratting Tracker';
+    }
+
+    public function getPackageRepositoryUrl(): string
+    {
+        return 'https://github.com/cpt-treeds/ratting';
+    }
+
+    public function getPackagistPackageName(): string
+    {
+        return 'seat-ratting-tracker';
+    }
+
+    public function getPackagistVendorName(): string
+    {
+        return 'cpt-treeds';
+    }
+
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../Config/package.sidebar.php', 'package.sidebar');
