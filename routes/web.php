@@ -1,10 +1,15 @@
 <?php
 /**
- * @version 0.2.0
+ * @version 0.4.0
  */
 
 use Illuminate\Support\Facades\Route;
 use CptTreeds\SeATRatting\Http\Controllers\RattingDashboardController;
+use CptTreeds\SeATRatting\Http\Controllers\CombatLogUploadController;
+
+Route::prefix('ratting/api')->middleware(['api', 'throttle:120,1'])->group(function () {
+    Route::post('/combat-logs', [CombatLogUploadController::class, 'store']);
+});
 
 Route::group([
     'middleware' => ['web', 'auth'],

@@ -1,11 +1,12 @@
 <?php
 /**
- * @version 0.3.0
+ * @version 0.4.0
  */
 
 namespace CptTreeds\SeATRatting;
 
 use CptTreeds\SeATRatting\Commands\SyncWalletJournal;
+use CptTreeds\SeATRatting\Commands\GenerateCombatLogToken;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Routing\Router;
 use Seat\Services\AbstractSeatPlugin;
@@ -47,7 +48,7 @@ class RattingServiceProvider extends AbstractSeatPlugin
         }
 
         if ($this->app->runningInConsole()) {
-            $this->commands([SyncWalletJournal::class]);
+            $this->commands([SyncWalletJournal::class, GenerateCombatLogToken::class]);
 
             $this->app->booted(function () {
                 $this->app->make(Schedule::class)
