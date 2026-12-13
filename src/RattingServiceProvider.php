@@ -48,7 +48,7 @@ class RattingServiceProvider extends AbstractSeatPlugin
         }
 
         if ($this->app->runningInConsole()) {
-            $this->commands([SyncWalletJournal::class]);
+            $this->commands([SyncWalletJournal::class, GenerateCombatLogToken::class]);
 
             $this->app->booted(function () {
                 $this->app->make(Schedule::class)
