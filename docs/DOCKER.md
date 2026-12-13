@@ -2,6 +2,17 @@
 
 This plugin targets SeAT 5 (PHP 8.2 / Laravel 10).
 
+## Update an existing Docker installation
+
+From the SeAT Docker directory on the server:
+
+```bash
+docker compose exec front sh -lc 'cd /var/www/seat && composer update cpt-treeds/seat-ratting-tracker'
+docker compose exec front php artisan migrate --force
+```
+
+This updates the plugin dependency and applies any new plugin migrations. Do not run a broad `composer update`; update only this package.
+
 ## Install the plugin
 
 Follow the installation method you already use for the plugin. For local development in SeAT Docker, keep the package in the Docker wrapper's packages directory and register it through packages/override.json as described by the SeAT Docker documentation.
