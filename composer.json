@@ -1,7 +1,7 @@
 {
   "name": "cpt-treeds/seat-ratting-tracker",
   "description": "SeAT 5 ratting bounty and NPC kill statistics",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "seat-plugin",
   "license": "MIT",
   "require": {
