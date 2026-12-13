@@ -3,10 +3,10 @@
  * @version 0.2.0
  */
 
-namespace CptTreeds\\SeATRatting;
+namespace CptTreeds\SeATRatting;
 
-use Illuminate\\Routing\\Router;
-use Seat\\Services\\AbstractSeatPlugin;
+use Illuminate\Routing\Router;
+use Seat\Services\AbstractSeatPlugin;
 
 class RattingServiceProvider extends AbstractSeatPlugin
 {
