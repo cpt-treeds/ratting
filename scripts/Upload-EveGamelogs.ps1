@@ -13,7 +13,7 @@ New-Item -ItemType Directory -Force -Path $stateDir | Out-Null
 
 $state = @{}
 if (Test-Path $statePath) {
-    try { $state = Get-Content $statePath -Raw | ConvertFrom-Json -AsHashtable } catch { $state = @{} }
+    try { $loaded = Get-Content $statePath -Raw | ConvertFrom-Json; foreach ($property in $loaded.PSObject.Properties) { $state[$property.Name] = [string]$property.Value } } catch { $state = @{} }
 }
 
 Write-Host "SeAT Ratting Gamelog uploader started. Watching $LogDirectory"
